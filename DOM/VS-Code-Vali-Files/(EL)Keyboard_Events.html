@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keyboard_Events</title>
+</head>
+
+<body style="font-family: cursive;">
+    <h1 tabindex="0"> unfocusable title</h1>
+    <input type="text">
+
+
+    <script>
+        // these are some common keyboard events ,basically these events are applicable  on ANY 'focusable' elements
+        // keydown: Fired when a key is pressed down.
+        // keyup: Fired when a key is released.
+        // keypress: Fired when a key is pressed (deprecated, use keydown or keyup).
+        // 🔥🔥to make any elemnt focusable we uses (tabindex="0")
+
+        let h1 = document.querySelector('h1')
+        let input = document.querySelector('input')
+        // h1.addEventListener('keypress', (e) => {
+        //     console.log(e)
+        //     console.log(e.key)
+        //     console.log(e.keyCode)
+        // })
+
+        input.addEventListener('keypress', (e) => {
+            console.log(e)
+            console.log(e.key)
+            console.log(e.keyCode)
+        })
+
+
+    </script>
+</body>
+
+</html>

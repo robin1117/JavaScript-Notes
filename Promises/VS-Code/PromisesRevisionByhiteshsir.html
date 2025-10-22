@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>promises Revision</title>
+</head>
+
+<body>
+    <script>
+        // CREATING PROMISE
+        let promise = new Promise((resolve, reject) => {
+            //do any task which takes time complete time 
+            setTimeout(() => {
+                // console.log('taks completed')
+                resolve('comleted')
+            }, 5000)
+        })
+
+        //CONSUMING PROMISE
+
+        promise.then((a) => {
+            console.log('resolve ho geya ')
+            console.log(a);
+        })
+        // -------------------------EXAMPLE--------------------------
+        let promise2 = new Promise((resolve, reject) => {
+            setTimeout(() => {
+                let error = false
+                if (!error) {
+                    resolve('congrats you get RESOLVED')
+                }
+                else {
+                    reject('sorry you get REJECTED')
+                }
+            }, 1000)
+        })
+
+        promise2
+        // .then((res) => { console.log(res) })
+        // .catch((rej) => { console.log(rej) })
+
+        //  -------------------------EXAMPLE----------------------
+        let promise3 = new Promise((resolve, reject) => {
+            setTimeout(() => {
+                let error = false
+                if (!error) {
+                    resolve('congrats you get RESOLVED')
+                }
+                else {
+                    reject('sorry you get REJECTED')
+
+                }
+            }, 2000)
+        })
+
+        async function consume() {
+            try {
+                let promise = await promise3
+                console.log(promise)
+
+            } catch (error) {
+                console.log(error)
+
+            }
+
+        }
+        consume()
+
+        //---------------------------EXAMPLE------------------------
+
+        async function requiset() {
+            let response = await fetch('https://dummyjson.com/users')
+            let data = response.json()
+            console.log(await data)
+        }
+
+        requiset()
+
+
+
+
+
+    </script>
+
+</body>
+
+</html>

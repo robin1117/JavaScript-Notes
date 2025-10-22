@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mouse_Events</title>
+
+    <style>
+        h1 {
+            background-color: brown;
+        }
+
+        .container {
+            color: rgb(116, 252, 116);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .card {
+            width: 100px;
+            height: 120px;
+            background-color: pink;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+            font-size: 36px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>this is mouse events</h1>
+
+    <button>Submit</button>
+
+    <input type="text">
+
+    <div class="container">
+        <div class="card" title="Add New Card">+</div>
+    </div>
+
+    <script>
+        // click: Fired when an element is clicked.
+        // dblclick: Fired when an element is double-clicked.
+        // mousedown: Fired when a mouse button is pressed down on an element.
+        // mouseup: Fired when a mouse button is released over an element.
+        // mousemove: Fired when the mouse pointer is moved over an element.
+        // mouseover: Fired when the mouse pointer enters an element.
+        // mouseout: Fired when the mouse pointer leaves an element.
+        // mouseenter: Fired when the mouse pointer enters an element (does not bubble).
+        // mouseleave: Fired when the mouse pointer leaves an element (does not bubble).
+        // contextmenu: Fired when the right mouse button is clicked (context menu is requested)
+
+
+        const h1 = document.querySelector('h1')
+        const input = document.querySelector('input')
+        const button = document.querySelector('button')
+        const container = document.querySelector('.container')
+        const card = document.querySelector('.card')
+
+        let count = 0
+
+        // card.addEventListener('click', () => {
+        //     const newCard = document.createElement('div')
+        //     newCard.classList.add('card')
+        //     newCard.innerText = count++
+        //     container.append(newCard)
+        // })
+
+        // card.addEventListener('mouseup', () => {
+        //     const newCard = document.createElement('div')
+        //     newCard.classList.add('card')
+        //     newCard.innerText = count++
+        //     container.append(newCard)
+        // })
+        // card.addEventListener('mousedown', () => {
+        //     const newCard = document.createElement('div')
+        //     newCard.classList.add('card')
+        //     newCard.innerText = count++
+        //     container.append(newCard)
+        // })
+        // card.addEventListener('mouseenter', () => {
+        //     const newCard = document.createElement('div')
+        //     newCard.classList.add('card')
+        //     newCard.innerText = count++
+        //     container.append(newCard)
+        // })
+        // card.addEventListener('mouseleave', () => {
+        //     const newCard = document.createElement('div')
+        //     newCard.classList.add('card')
+        //     newCard.innerText = count++
+        //     container.append(newCard)
+        // })
+        // card.addEventListener('mousemove', () => {
+        //     const newCard = document.createElement('div')
+        //     newCard.classList.add('card')
+        //     newCard.innerText = count++
+        //     container.append(newCard)
+        // })
+
+        //🔥mouse iver can fire multiple times if element have child
+
+        // card.addEventListener('mouseover', () => {
+        //     const newCard = document.createElement('div')
+        //     newCard.classList.add('card')
+        //     newCard.innerText = count++
+        //     container.append(newCard)
+        // })
+
+        // card.addEventListener('wheel', () => {
+        //     const newCard = document.createElement('div')
+        //     newCard.classList.add('card')
+        //     newCard.innerText = count++
+        //     container.append(newCard)
+        // })
+
+        //🔥 selected elements must be scrolable
+        card.addEventListener('scroll', () => {
+            const newCard = document.createElement('div')
+            newCard.classList.add('card')
+            newCard.innerText = count++
+            container.append(newCard)
+        })
+
+        // ✅Mobile Events
+        // touchstart: Fired when a touch point is placed on the touch surface.
+        // touchmove: Fired when a touch point is moved along the touch surface.
+        // touchend: Fired when a touch point is removed from the touch surface.
+        // touchcancel: Fired when a touch point is disrupted.
+
+
+    </script>
+</body>
+
+</html>

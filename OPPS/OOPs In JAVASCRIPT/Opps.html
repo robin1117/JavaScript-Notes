@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OOPs inJava Sccritp</title>
+</head>
+
+<body>
+    <script>
+        // ------------------------------------------
+        // There are Three types of Programming JS
+        // ------------------------------------------
+        // Procedural Programming:🔥
+        // This paradigm is based on the concept of procedure calls, where statements are structured into procedures (also known as routines, subroutines, or functions).
+        // Code is organized in a linear step-by-step manner.
+        //
+        // Functional Programming:🔥
+        // This paradigm treats computation as the evaluation of mathematical functions and avoids changing state and mutable data.
+        // It emphasizes the use of functions, immutability, and higher-order functions.
+
+        // Object-Oriented Programming (OOP):🔥
+        // This paradigm is centered around objects, which are instances of classes.
+        // It emphasizes the concepts of inheritance, encapsulation, abstraction, and polymorphism.
+
+        // ------------------------------------------
+        // JavaScript's flexibility allows developers to use a mix of these paradigms, making it a versatile language for different programming needs.
+        // ------------------------------------------
+
+        // ------------------------------------------
+        // FOUR Pilllar of OOPS✅✅✅✅✅✅✅✅
+        // ------------------------------------------
+        // 🔥Encapsulation :Encapsulation is the bundling of data (variables) and methods (functions) that operate on the data into a single unit or class. It restricts direct access to some of the object's components, which is a means of preventing unintended interference and misuse of the data.
+
+        // 🔥Abstraction :Abstraction is the concept of hiding the complex implementation details and showing only the essential features of the object. It helps in reducing programming complexity and effort.
+
+        // 🔥Inheritance :Inheritance is a mechanism where a new class inherits the properties and methods of an existing class.This allows for code reuse and the creation of hierarchical relationships.
+
+        //🔥Polymorphism : ?
+        //
+
+
+        // --------------------------------------------------------------------
+        // 🤔TRY TO ACHIEVE OOPS concept by Procedural + Functonal Programing
+        // --------------------------------------------------------------------
+        // ❌Version-1 Here we Try to achive Encapsulation but we can`t get here, Another Disadvantage here is we need to replicate whole code for multiple usere if we want
+        // const user = {
+        //     firstName: 'Robin',
+        //     lastName: 'Singh',
+        //     age: 23,
+        //     getYear: function () {
+        //         console.log(user.firstName + ' born in ' + (new Date().getFullYear() - user.age));
+        //     }
+        // }
+        // user.getYear()
+
+        // -------------FACTORY-FUNCTION-----------------
+        // ❗In JavaScript, a factory function is a function that returns an object. It is a way of creating and returning objects in a more controlled and customizable manner.
+        // ❌Version-2 Here we are try to implement OOPS Concept using Factory functions but we were can`t get , The disadvantage here is multiple user object have there different seperate getYear function even if they are working in the same way (unnecessary code repeation)
+        // function createUser(firstName, lastName, age) {
+        //     const user = {
+        //         firstName, //<----firstName : firstName (this is new feature of JS)
+        //         lastName,
+        //         age,
+        //         getYear() {
+        //             console.log(user.firstName + ' born in ' + (new Date().getFullYear() - user.firstName))
+        //         }
+        //     }
+        //     return user
+        // }
+
+        // let user1 = createUser('robin', 'singh', 25)
+        // let user2 = createUser('Sapna', 'Rani', 27)
+        // // user1.getYear===user2.getYear (false)
+
+        //🤔So the Question here is how the getYaer_functon define in such a way, so that that multiple user can share same fucntion🤔
+        //✅We can solve this it, by using Construction Fnnction 
+
+
+    </script>
+
+
+</body>
+
+</html>

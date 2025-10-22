@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>Random color picker</h1>
+    <button id="start">START</button>
+    <button id="stop">STOP</button>
+
+    <script>
+
+        //genrating random hex for color
+        let a = ['0', 1, 2, 3, 4, 5, 6, 7, 8, 9, 'A', 'B', 'C', 'D', 'E', 'F']
+        function hexgenrator() {
+            let ran1 = '#'
+            for (let i = 0; i < 6; i++) {
+                ran1 = ran1 + a[Math.floor(Math.random() * (15 - 0 + 1 + 0))];
+            }
+            // window.document.bgColor = ran1  //this can work on minimum 3 digit hex
+             window.document.body.style.backgroundColor = ran1  // this can work on only 6 digit hex
+            console.log(ran1)
+        }
+
+        let isrunning = false
+        let changer
+
+        document.getElementById('start').addEventListener('click', () => {
+            if (!isrunning) {
+                changer = setInterval(hexgenrator, 100)
+                isrunning = true
+            }
+
+        })
+        document.getElementById('stop').addEventListener('click', () => {
+            clearInterval(changer)
+            isrunning = false
+        })
+
+
+
+    </script>
+</body>
+
+</html>

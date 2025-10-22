@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Api</title>
+</head>
+
+<body>
+    <H2>JSON</H2>
+    <P>
+        JavaScript Object Notation (JSON) is a standard text-based format for representing structured data based on
+        JavaScript object syntax. It is commonly used for transmitting data in web applications
+    </P>
+
+    <br>
+    <br>
+
+    <p>** In JSON keys and string always quoted with "double" quotes **
+
+        {
+        "userId": 1,
+        "id": 1,
+        "title": "delectus aut autem",
+        "completed": false
+        }
+
+    </p>
+
+    <script>
+        //but in java script single (' '+" "+ no quotes) ,trainlling comma all these are allower
+        // userId = 'hello'
+        // let a = {
+        //     hello: 12,
+        //     'id': 1,
+        //     "title": "delectus aut autem",
+        //     "completed": false
+        // }
+        // console.log(a[userId])
+
+        // ---------------------------------------------------------------------
+
+        //this way we can GET the Data from api we will usnderstand in further videos 
+        // By default this follow GET Request (for getting data from server )
+        // fetch('https://jsonplaceholder.typicode.com/todos')
+        //     .then(response => response.json())
+        //     .then((a) => {
+        //         console.log(a[1])
+        //     })
+
+        // -----------------------------------------------------------------------
+
+        //We can also did POST Request for (sending Data to server )
+        //POST-Creating Data
+        //DELETE-For deleting Data
+        //PUT- for updating
+        //Bellow code will create new data to server api 
+        //We can uses POST Method for sending login user data to server 
+        //resource will not be really updated on the server but it will be faked as if.
+
+        fetch('https://jsonplaceholder.typicode.com/posts', {
+            method: 'POST',
+            body: JSON.stringify({
+                title: 'robin ka house',
+                body: '290',
+                userId: 1,
+            }),
+            headers: {
+                'Content-type': 'application/json; charset=UTF-8',
+            },
+        })
+            .then((response) => response.json())
+            .then((json) => console.log(json));
+
+        // --------------------------------------------------------------------------
+        //We can also delete any of the data from server if server allow ,Bellow code delete post whose "id:1"
+        // But resource will not be really updated on the server but it will be faked as if.
+
+        fetch('https://jsonplaceholder.typicode.com/posts/1', {
+            method: 'DELETE',
+        });
+
+        //Similarly We can also check Other (Methods of Request) but we descuss all of the future lctures
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+    </script>
+
+
+</body>
+
+</html>

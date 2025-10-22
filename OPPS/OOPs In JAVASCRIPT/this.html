@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How this working</title>
+</head>
+
+<body>
+    <h1 style="background-color: antiquewhite;">this is testing of 'this'</h1>
+    <script>
+        // MDN---The this keyword refers to the context where a piece of code, such as a function's body, is supposed to run. Most typically, it is used in object methods, where this refers to the object that the method is attached to, thus allowing the same method to be reused on different objects.
+
+        //🔥In the global execution context (outside of any function):
+        // In a browser, this refers to the 🪟window object.
+        // In Node.js, this refers to the 🌍global object.
+        // console.log(this)//windows object  
+
+        function tester() {
+            console.log(this);
+        }
+        // this.tester() == window.tester() //true
+        //🔥whaterver the object in the left side of tester (window.tester()) this refer to this object
+        // ✅ VERSION 1--
+        // let user = {
+        //     firstName: 'Robin',
+        //     lastName: 'Singh',
+        //     fullName() {
+        //         console.log('fullname');
+        //         console.log(this) // pointing to 'user'
+        //         function getAge() {
+        //             console.log('getting age');
+        //             console.log(this) //pointing window object
+
+        //         }
+        //         getAge()
+        //     }
+        // }
+
+        // ✅ VERSION 2--
+        // let user = {
+        //     firstName: 'Robin',
+        //     lastName: 'Singh',
+        //     tags: [1, 2, 3],
+        //     printTags() {
+        //         this.tags.forEach(function (t) {
+        //             console.log(`${t} ${this.firstName}`) //❗here 'this' refers to windows object. to change reference we have a option of setting another reference as second argument of of 'foreach'
+        //         }, this)
+        //     }
+        // }
+
+        // ✅ VERSION 3--
+        // Constructor Function Context
+        // When a function is used as a constructor with the new keyword:
+        // this refers to the newly created instance.
+        // function Person(name) {
+        //     this.name = name;
+        // }
+        // const person = new Person('Alice');
+        // console.log(person.name); // Logs 'Alice'
+
+        // ✅ VERSION 4--
+
+        // let body = document.querySelector('body')
+        // body.addEventListener('click', function (e) {
+        //     console.log(this); //this returns refers to on which addEventListener is set.
+        //     console.log(e.target);//this returns where we click inside where addEventListener is set.
+        //     console.log(e.currentTarget); //act same like 'this'
+        // })
+
+
+        // ✅ VERSION 5--
+        // Arrow functions do not have their own this context. Instead, they inherit this from the enclosing lexical context (the function or block in which they are defined).
+        // const obj = {
+        //     arrowFunction: () => {
+        //         console.log(this);
+        //     },
+        //     regularFunction: function () {
+        //         console.log(this);
+        //     }
+        // };
+
+        // obj.arrowFunction(); // In a browser, logs the Window object (or global object), because arrow functions do not have their own this
+        // obj.regularFunction(); // Logs the obj
+
+        // ✅ VERSION 6--
+        // In the case of class 'this' refers to newely created 'object' regardless whearther this present in 'constructor' or in 'getUser' 
+        // class user {
+        //     constructor(name){
+        //         this.name=name
+        //         console.log(this)
+        //     }
+
+        //     getUser(){
+        //         console.log(this);
+        //         console.log(this.name);
+        //     }
+        // }
+
+        // ✅ VERSION 7--
+        // JavaScript provides methods to explicitly bind this to a specific value: call, apply, and bind.
+        // 'call' and 'apply' immediately invoke the function with a specified this value and arguments.
+        // 'bind' returns a new function with a specified this value.
+
+        // function greet() {
+        //     console.log(this.name);
+        // }
+
+        // const person = { name: 'Alice' };
+
+        // greet.call(person); // Logs 'Alice'
+        // greet.apply(person); // Logs 'Alice'
+
+        // const boundGreet = greet.bind(person);
+        // boundGreet(); // Logs 'Alice'
+
+
+
+
+    </script>
+
+</body>
+
+</html>

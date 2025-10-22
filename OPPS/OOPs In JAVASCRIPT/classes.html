@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classes inJs</title>
+</head>
+
+<body>
+
+    <script>
+        // 🔥Classes are nothing special but they are just (syntactic sugar), basically, behind the scenes they are constructor functions--
+        // 🔥 The advantage of classes is it automatically inherits all methods in his Prototype whatever methods define inside a class
+        // 🔥whenever we made a class a default constructor comes with it- 
+
+
+        class createUser {
+            // constructor(a, b, c) {
+            //     // console.log(a, b, c);
+            //     this.firstName = a
+            //     this.lastName = b
+            //     this.age = c
+            // }
+
+            //😱This Syntax attaches a differnt function for each instance object.
+            // This syntax is part of class fields (introduced in ES2022), where getYear becomes a property of each object, not the class prototype.
+            getYear = function () {
+                console.log(this.firstName + ' born in ' + (new Date().getFullYear() - this.age))
+            }
+
+            //🫢If you want all instance should share same function, then we have to add that function to class(createUser) prototype for that we have to go for another syntax. 
+            fullName() {
+                console.log(`${this.firstName} + ${this.lastName}`)
+            }
+
+        }
+
+        let user1 = new createUser('robin', 'singh', 21)
+        let user2 = new createUser('Sapan', 'Rani', 27)
+        // 🔥constructor method inside class(createUser) RUN immediatly when we call new createUser('robin', 'singh', 21)
+        // 🔥When we call any class with new keyword it returns plan object having prototype properties of class
+        // 🔥when we call class with new keyword it calls the default constructor- untile we explicitely define custome constructor
+        // 🔥constructor fuction returns only object
+        // 🔥'this' will binds with newly created object which constructor returns, means inside constructor 'this' will refers to the newly created object.
+
+
+
+    </script>
+</body>
+
+</html>

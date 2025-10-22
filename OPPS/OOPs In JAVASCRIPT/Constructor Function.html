@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Constructor Function and new Keyword</title>
+</head>
+
+<body>
+    <script>
+        // ❌Version-3
+        // Before we understand the concept of constructor_fucntion, we understand little about 'this'keyword
+        //  this -> solve the the problem of function repeation | keyword refers to the calling context.
+        // Here we achieved ✅Polymorphism, means the single function(in memory) getting used for different objects with different behaviors
+        // ❌ but we disobey Encapsulation & Abstraction
+
+        function getYear() {
+            console.log(this.firstName + ' born in ' + (new Date().getFullYear() - this.age))
+        }
+        function createUser(firstName, lastName, age) {
+            const user = {
+                firstName, //<----firstName : firstName (this is new feature of JS)
+                lastName,
+                age,
+                getYear
+            }
+            return user
+        }
+
+        // let user1 = createUser('robin', 'singh', 25)
+        // let user2 = createUser('Sapna', 'Rani', 27)
+        // // user1.getYear===user2.getYear (true)
+
+        // ❌Version-4
+        // We also have an option, Why don`t we hide  getYear() function inside its properties of createUser() (Function bheiend is an object)
+        // ✅Here we achived some abstraction
+        // whaterver we did here, JS script provides a better way to do it by using prototypes 
+        // function createUser(firstName, lastName, age) {
+        //     const user = {
+        //         firstName, //<----firstName : firstName (this is new feature of JS)
+        //         lastName,
+        //         age,
+        //         Year: createUser.commonMethods.getYear
+        //     }
+        //     return user
+        // }
+
+        // createUser.commonMethods = {
+        //     getYear() {
+        //         console.log(this.firstName + ' born in ' + (new Date().getFullYear() - this.age))
+        //     }
+        // }
+
+
+        // let user1 = createUser('robin', 'singh', 25)
+        // let user2 = createUser('Sapna', 'Rani', 27)
+        // // user1.Year===user2.Year (true)
+
+        // --------------------------Constructor Function-------------------
+        //⭐In JS every function have a property know as 'Prototype' and we can access it like this way (hello.prototype) , prototype contains constructor property which refers to same function(hello()) 
+
+        // ⭐when we call a function with 'new' keyword it return a plan 'object',and bind 'this' to this newly created object and this object inherits all protoype propeties of the function from which this object is created !
+
+        // function createUser(firstName, lastName, age) {
+        //     this.firstName = firstName
+        //     this.lastName = lastName
+        //     this.age = age
+        // }
+
+        // //⭐common fucntion define as prototype property of CreateUser() Function !
+        // createUser.prototype.getYear = function () {
+        //     console.log(this.firstName + ' born in ' + (new Date().getFullYear() - this.age))
+        // }
+        // createUser.prototype.fullName = function () {
+        //     console.log(`${this.firstName} + ${this.lastName}`)
+        // }
+        // ❌This is the disadvantage of construction function we have to write each property in separately which spoils the readability of your program.
+        // TO SOLVE THIS PROBLEM CLASSES WERE INTRODUCED ! ITS BASED ON CONSTRUCTION FUNCTION AND IT JUST SYNTICAL SUGAR ! 
+
+
+        // let user1 = new createUser('robin', 'singh', 25)
+        // let user2 = new createUser('Sapna', 'Rani', 27)
+
+        //✅they shared protoype 
+        //✅createUser.prototype === user1.__proto__
+
+        // -DEEP-DIVE-------------Manulally Mimic the workimng of 'new'----------------------
+        // 🤔This approach manually mimics the behavior of the new keyword.
+
+        // function Person(name) {
+        //     this.name = name;
+        // }
+
+        // Person.prototype.greet = function () {
+        //     console.log("Hello, my name is " + this.name);
+        // };
+
+        // // Manually create an object with Person.prototype as its prototype
+        // const alice = Object.create(Person.prototype);
+  
+        // // Call the Person function with 'alice' as the context
+        // Person.call(alice, "Alice");
+
+        // console.log(alice.name); // Alice
+        // alice.greet(); // Hello, my name is Alice
+
+
+
+
+
+
+
+    </script>
+</body>
+
+</html>

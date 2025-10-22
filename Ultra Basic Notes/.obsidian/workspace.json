@@ -1,0 +1,231 @@
+{
+  "main": {
+    "id": "7ec2fa07683d9d77",
+    "type": "split",
+    "children": [
+      {
+        "id": "f556fd80f7e8360b",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "4c8dbcc0ddef2a53",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Web Browsers.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Web Browsers"
+            }
+          },
+          {
+            "id": "ba2344c8cecaa515",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "UI and UX.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "UI and UX"
+            }
+          },
+          {
+            "id": "02269868bd6f553c",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Who is Frontend Developer.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Who is Frontend Developer"
+            }
+          },
+          {
+            "id": "14e2b90e20f88b00",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "CSS selectors.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "CSS selectors"
+            }
+          }
+        ],
+        "currentTab": 3
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "14120eb33a26f7a3",
+    "type": "split",
+    "children": [
+      {
+        "id": "0b0c36cd52df30e7",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "3653e121ef8e5acf",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "4a402686fbfc665e",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "c56bab248b77f245",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 200
+  },
+  "right": {
+    "id": "ac5acf9474d51ed7",
+    "type": "split",
+    "children": [
+      {
+        "id": "6cd703a10b3832ea",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "92529b26300e7bd3",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks"
+            }
+          },
+          {
+            "id": "5f4e2b95cfc9f42f",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links"
+            }
+          },
+          {
+            "id": "f88333312f64ad7c",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "1f8509befbc87869",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {},
+              "icon": "lucide-list",
+              "title": "Outline"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false
+    }
+  },
+  "active": "14e2b90e20f88b00",
+  "lastOpenFiles": [
+    "Internet And how its Work.md",
+    "UI and UX.md",
+    "Who is Frontend Developer.md",
+    "Web Browsers.md",
+    "Who is Backend Developer.md",
+    "Projects/frontend-roadmap-main/assets/images/transparent-html-css-javascript.png",
+    "Projects/frontend-roadmap-main/assets/images/javascript.png",
+    "Projects/frontend-roadmap-main/assets/images/html-css-javascript.png",
+    "Projects/frontend-roadmap-desktop-design.png",
+    "Projects/index.html",
+    "Projects/index.hmtl",
+    "Projects/frontend-roadmap-main/designs/frontend-roadmap-tablet-design.png",
+    "Projects/frontend-roadmap-main/designs/frontend-roadmap-mobile-design.png",
+    "Projects/frontend-roadmap-main/designs/frontend-roadmap-desktop-design.png",
+    "Projects/frontend-roadmap-main/designs",
+    "Projects/frontend-roadmap-main/content.txt",
+    "Projects/frontend-roadmap-main/assets/images/css.png",
+    "Projects/frontend-roadmap-main/assets/images",
+    "Projects/frontend-roadmap-main/assets",
+    "Projects/frontend-roadmap-main",
+    "Projects/frontend-roadmap-main.zip",
+    "Projects",
+    "New folder"
+  ]
+}

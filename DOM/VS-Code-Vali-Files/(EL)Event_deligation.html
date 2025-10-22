@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event_deligation</title>
+    <style>
+        .container {
+            height: 150px;
+            width: 150px;
+            border-radius: 10px;
+            background-color: rgb(0, 136, 254);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 50px;
+
+        }
+
+        .newboxes {
+            height: 150px;
+            width: 150px;
+            border-radius: 10px;
+            background-color: rgb(255, 102, 0);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 13px;
+            flex-grow: 55px;
+            /* margin: auto; */
+
+        }
+
+        .main {
+            flex-grow: 1px;
+            gap: 10px;
+            border-radius: 10px;
+            background-color: rgb(232, 232, 232);
+            display: flex;
+            justify-content: stretch;
+            font-size: 13px;
+            flex-wrap: wrap;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="main">
+        <div class="container">+</div>
+    </div>
+
+
+    <script>
+        // if we want to implement a functionality when we click on any card it sould delete it ,we can do this in two ways 
+
+        let conatiner = document.querySelector('.container')
+        let main = document.querySelector('.main')
+        let input = document.querySelector('input')
+
+        conatiner.addEventListener('click', cardgenerater)
+        let i = 0
+        function cardgenerater(e) {
+            let newcard = document.createElement('div')
+            e.stopPropagation()
+            // // 1️⃣way
+            // //added event listner to every new card which delete the card when i click on it.
+            // newcard.addEventListener('dblclick', () => {
+            //     newcard.remove()
+            // })
+            // // ❌but adding multiple addeventlistner is not cosidered a good practice. this will reduce the performace of our webpage ,this makes our page becomes heavy and has trouble loading
+
+            newcard.className = 'newboxes'
+            i++
+            newcard.innerText = i
+            main.appendChild(newcard)
+        }
+
+
+        // 2️⃣Way
+        // We can implement addeventlistner on parent(main) ,when we click on any child element inside main then we can detect it by .targate method if i detect where I click then we can delete it-
+        main.addEventListener('click', (e) => {
+            console.log(e.target)
+            if ( (e.target.className != 'main')) {
+                e.target.remove()
+            }
+        })
+
+
+    </script>
+
+
+
+
+
+</body>
+
+</html>

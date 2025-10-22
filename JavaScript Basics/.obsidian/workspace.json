@@ -1,0 +1,187 @@
+{
+  "main": {
+    "id": "4e34b0024aefac15",
+    "type": "split",
+    "children": [
+      {
+        "id": "0152821a8ea36ffe",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "bdbc34b18d53a208",
+            "type": "leaf",
+            "state": {
+              "type": "empty",
+              "state": {},
+              "icon": "lucide-file",
+              "title": "New tab"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "1f0df66dc35a8952",
+    "type": "split",
+    "children": [
+      {
+        "id": "56aa1de4bb6a2709",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "c071715ecad2c41f",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "byModifiedTimeReverse",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "66679266efe7accd",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": true,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "38bf6a987b8c61f4",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 355.5,
+    "collapsed": true
+  },
+  "right": {
+    "id": "9bfbcd0affda1408",
+    "type": "split",
+    "children": [
+      {
+        "id": "bb75547c4d182c85",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "4dbf43741c2f3d9c",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "JavaScript/Prototyple Inheritance.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks for Prototyple Inheritance"
+            }
+          },
+          {
+            "id": "7ce474989450b3e2",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "JavaScript/Prototyple Inheritance.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links from Prototyple Inheritance"
+            }
+          },
+          {
+            "id": "4e998f300f4671e2",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "2acb6bf92c819d92",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {},
+              "icon": "lucide-list",
+              "title": "Outline"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false
+    }
+  },
+  "active": "bdbc34b18d53a208",
+  "lastOpenFiles": [
+    "JavaScript/Closure.md",
+    "JavaScript/Scopes.md",
+    "JavaScript/Objects And Symbols.md",
+    "JavaScript/Prototyple Inheritance.md",
+    "JavaScript/Basic of JS.md",
+    "JavaScript/setTimeout() and setInterval().md",
+    "JavaScript/What is REPL.md",
+    "JavaScript/JS Array.md",
+    "JavaScript/Object in JS.md",
+    "JavaScript/Functions in JS.md",
+    "JavaScript/Image/Pasted image 20250111172649.png",
+    "JavaScript/Image/Pasted image 20250111155410.png",
+    "JavaScript/Image/Pasted image 20250110235045.png",
+    "JavaScript/Image/Pasted image 20250111230249.png",
+    "JavaScript/Image/Pasted image 20250111230324.png",
+    "JavaScript/ES6-JS.md",
+    "Pasted image 20250111172627.png",
+    "Pasted image 20250111172225.png",
+    "JavaScript/Image/Pasted image 20250111230144.png",
+    "JavaScript/Image/Pasted image 20250111225803.png",
+    "JavaScript/Image/Pasted image 20250111225744.png",
+    "JavaScript/Image",
+    "Welcome.md"
+  ]
+}

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Form Events and Event Object</title>
+
+    <style>
+      form {
+        background-color: aqua;
+      }
+    </style>
+  </head>
+
+  <body style="font-family: cursive">
+    <h1>Form Events and Event Object</h1>
+
+    <form action="/hellfj">
+      <input id="helo" type="text" name="user_nanme" placeholder="username" />
+      <input id="pasword" type="text" name="pasword" placeholder="pasword" />
+      <button>Submit</button>
+      <button type="reset">RESET</button>
+      <!--button inside form by default refers to form submission-->
+      <!-- when we click on button it fires (form submition) and directly redrect to url  -->
+    </form>
+
+    <script>
+      // ------------------(event)-in-callback-functon---------------
+
+      let h1 = document.body.querySelector("h1");
+      let input = document.body.querySelector("input");
+      let form = document.querySelector("form");
+
+      // inside addEventListener()  In JavaScript, when you add an event listener to an element, you pass a callback function that you want to execute when the event occurs. The event listener method provides an event object, often abbreviated as e, to the callback function. This event object contains various properties and methods that are useful for understanding and managing the event.-
+
+      // document.getElementById("myButton").addEventListener("click", function (e) {
+      //     console.log("Button was clicked!");
+      //     console.log(e); // The event object
+      //     console.log("Event type: " + e.type); // The type of event (e.g., "click")
+      //     console.log("Target element: " + e.target.id); // The element that triggered the event
+      // });
+
+      // The event object (e in this case) includes many properties and methods, such as:
+
+      // 🔥type: The type of event (e.g., "click", "mouseover").
+      // 🔥target: The element that triggered the event.
+      // 🔥currentTarget: The element to which the event listener is attached.
+      // 🔥preventDefault(): A method to prevent the default action associated with the event.
+      // 🔥stopPropagation(): A method to stop the event from propagating (bubbling) up the DOM tree.
+
+      // ------------------🔥FORM-EVENTS🔥----------------------------
+      // input: Fired when the value of an <input>, <textarea>, or <select> element is changed.
+      // change: Fired when the value of an element changes.
+      // focus: Fired when an element gains focus.
+      // blur: Fired when an element loses focus.
+      // submit: Fired when a form is submitted.
+      // reset: Fired when a form is reset.
+      // select: Fired when some text is selected.
+      // focusin: Fired when an element is about to gain focus (bubbles).
+      // focusout: Fired when an element is about to lose focus (bubbles).
+
+      input.addEventListener('input', (event) => {
+          console.log(event.target.value)
+          h1.innerHTML = event.target.value
+      })
+
+      // input.addEventListener('change', (event) => {
+      //     console.log(event)
+      //     h1.innerHTML = event.target.value
+      // })
+
+      // 🔥make any elemnt focusbale by tabindex="0"❤️
+      // input.addEventListener('focus', (event) => {
+      //     console.log(event)
+      //     console.log(event.type)
+      //     h1.innerHTML = event.target.value
+      // })
+
+      // input.addEventListener('blur', (event) => {
+      //  console.log(event)
+      //  console.log(event.type)
+      //  h1.innerHTML = event.target.value
+      // })
+
+      //✅ ----------form-submision----------
+
+      form.addEventListener("submit", (e) => {
+        //whenever form submit, in the console event object is printed but we can`t see that beacause form immediately redirected to url-and all console is cleared-
+        //To avoid the console from being cleared we have to prevent the form submission
+        //preventDefault(): A method to prevent the default action associated with the event.
+        e.preventDefault();
+        // console.log(e)
+        // console.log(event.type)
+        // h1.innerHTML = event.target
+        console.dir(event.target);
+
+        //🔥For Getting Form Data---------
+        let myFormData = new FormData(form); // this returns FormData {} object having diffent properties , entries , appends etc
+
+        let iterator = myFormData.entries(); //this returns iterator object and we can get from data by iterating it, we can ITERATE it by (for_of) loop or by manulually calling next().
+        //🔥MANULALLY
+
+
+        // console.log(Array.from(iterator));
+        console.log(iterator.next());
+        console.log(iterator.next());
+        console.log(iterator.next());
+        console.log(iterator.next());
+
+        //🔥USING for_of Loop
+        // When you use a for...of loop, the JavaScript engine automatically calls the iterator’s next method for each iteration.
+
+        for (const iterator of myFormData.entries()) {
+          console.log(iterator);
+        }
+      });
+
+      // ⭐⭐bellow example illustrates how target elements change baesed on where we clicked inside form
+      form.addEventListener("click", (e) => {
+        console.log(e);
+        console.log(e.target); //this returns targated element where we click
+        console.log(e.currentTarget); //this returns targated elemets on which addEventListener is instralled
+      });
+    </script>
+  </body>
+</html>

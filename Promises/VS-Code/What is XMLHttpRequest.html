@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What is XMLHttpRequest ?</title>
+</head>
+
+<body>
+    <H1>Getting cute dog using 'XMLHttp Request' ! </H1>
+
+    <script>
+        //this "new XMLHttpRequest" return new object which having properties of 'XMLHttpRequest()' object
+        let xhr = new XMLHttpRequest()
+
+        //SETTING OUR OBJECT BY USING OPEN
+        xhr.open('GET', 'https://dog.ceo/api/breeds/image/random')
+
+        //this sends Request 
+        xhr.send()
+        xhr.responseType = 'json' //this mention in what type we need data no need to pars bellow if we mentioned here 
+
+        //addEventListener here help to open data only after loaded Completely
+        xhr.addEventListener('load', () => {
+            // console.log(JSON.parse(xhr.response)) //"JSON.parse" (String =>Object)
+            console.log(xhr)
+        })
+
+        //We can also use "onload" rather that 'addEventListener'
+        xhr.onload = () =>{
+            // console.log(JSON.parse(xhr.response)) //"JSON.parse" (String =>Object)
+            console.log(xhr.response.message)
+            
+        }
+
+async (params) => {
+    
+            // XMLHttpRequest (XHR) objects are used to interact with servers. You can retrieve data from a URL without having to do a full page refresh. This enables a Web page to update just part of a page without disrupting what the user is doing.
+    
+            // ATUALLY WE ARE NOT USING "XMLHttpRequest" AFTER ES6 THIS IS OLDMETHODS -- WE USES OTHER MORDEN TECHNIQUES ,WHICH WE STUDIDEN IN FURTHER LECTURE 
+    
+    
+    
+}
+
+
+
+
+    </script>
+</body>
+
+</html>

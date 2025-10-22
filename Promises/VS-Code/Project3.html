@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>keyboard check</title>
+    <style>
+        .color table,
+        th,
+        td {
+            border: 1px solid;
+            font-size: 30px;
+        }
+    </style>
+</head>
+
+
+<body>
+    <center>
+        <div id="insert"></div>
+    </center>
+
+
+
+    <script>
+        let inp = document.getElementById('insert')
+        window.addEventListener('keydown', (e) => {
+            console.log(e.code)
+            inp.innerHTML = `   
+                         <table>
+                          <tr>
+                            <th>Key</th>
+                            <th>Key code</th>
+                            <th>Code</th>
+                          </tr>
+                           <tr>
+                           <td>${e.key === ' ' ? "Space" : e.key}</td>
+                           <td>${e.keyCode}</td>
+                           <td>${e.code}</td>
+                         </tr>
+                        </table> `
+        })
+    </script>
+</body>
+
+</html>

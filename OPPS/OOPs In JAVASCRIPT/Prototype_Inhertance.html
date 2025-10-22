@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prototypal Inheritance</title>
+</head>
+
+<body>
+
+    <script>
+
+        //🔥Prototypal inheritance in JavaScript is a mechanism by which objects inherit properties and methods from other objects. This is a key feature of JavaScript and allows for more dynamic and flexible inheritance patterns compared to classical inheritance in languages like Java or C++. Here's an overview of how prototypal inheritance works in JavaScript:-
+
+        //⭐ Prototype Object: Every JavaScript object has a prototype. The prototype is also an object, and it can have its own prototype, forming a prototype chain.
+
+        //⭐ Prototype Chain: When you try to access a property on an object, JavaScript will first look for the property on the object itself. If it doesn't find it, it will look for the property on the object's prototype, then the prototype's prototype, and so on, until it reaches the end of the chain (usually Object.prototype).
+
+        //⭐ Constructor Functions: In JavaScript, you can create objects using constructor functions. When you create an object with a constructor function, the object's prototype is set to the constructor's prototype property.
+
+        //🔴--------------------Creating Objects with Prototypal Inheritance---------
+        // // Constructor function
+        // function Animal(name) {
+        //     this.name = name;
+        // }
+
+        // // Adding a method to the prototype
+        // Animal.prototype.speak = function () {
+        //     console.log(this.name + ' makes a noise.');
+        // };
+
+        // // Creating an instance
+        // let animal = new Animal('Generic Animal');
+        // animal.speak(); // Output: Generic Animal makes a noise.
+
+        //🔴--------------------Creating-Custom-Prototypal-Inheritance---------
+        // This Syntax is really Hard to understand .
+        // here prototypechain form is -
+        // myDog--->Dog.Prototype--->Animal.prototype--->Object.prototype---->null
+
+        function Animal(name) {
+            this.name = name
+        }
+
+        Animal.prototype.speak = function () {
+            console.log(this.name + ' makes a noise.');
+        };
+
+        function Dog(name) {
+            // console.log(this); //here 'this' refers to the new object build from Dog-
+            Animal.call(this, name)
+        }
+
+        // ----------------------ORDER-MATTER-✅------------------------------
+        // Inherit from Animal
+        Dog.prototype = Object.create(Animal.prototype)
+        Dog.prototype.constructor = Dog //setting constructor 'Dog' which should happen -so that we can access 'bark'.
+
+        // Add a new method to Dog
+        Dog.prototype.bark = function () {
+            console.log('doggy barks')
+        }
+
+        let Mydog1 = new Dog('max')
+        let Mydog2 = new Dog('Rajesh')
+
+
+
+        //🔴---------------------------ES6-Classes---------------------------
+        // With ES6, JavaScript introduced the class syntax, which provides a more familiar and concise way to implement prototypal inheritance:
+        // ⭐This syntax is more readable and makes it easier to understand the inheritance structure.
+
+        // 🔥extends: The extends keyword in JavaScript is used in class declarations to create a class that is a child of another class. This sets up inheritance, allowing the child class to inherit properties and methods from the parent class.
+
+        // 🔥super: The super keyword is used within a subclass to call the constructor and methods of the parent class. This is necessary for accessing and initializing the parent's properties and methods.
+
+
+        class person {
+            live() {
+                console.log(this.firstName + 'is living');
+            }
+        }
+
+        class User extends person {
+            constructor(firstName, lastName, age) {
+                super()
+                this.firstName = firstName
+                this.lastName = lastName
+                this.age = age
+            }
+
+            getBirthYear() {
+                return new Date().getFullYear() - this.age
+            }
+
+            get fullName() {
+                return `${this.firstName} ${this.lastName}`
+            }
+
+            set fullName(value) {
+                const [firstName, lastName] = value.split(' ')
+                this.firstName = firstName
+                this.lastName = lastName
+            }
+        }
+
+        class employee extends User {
+            constructor(firstName, lastName, age, working) {
+                // console.log('this is the constructor of employee');
+                super(firstName, lastName, age)
+                this.working = working
+            }
+            fun(){
+                console.log('this is console vala log');
+            }
+
+        }
+
+        class student extends employee {
+            // constructor(firstName, lastName, age, working, subject) {
+            //     super(firstName, lastName, age, working)
+            //     this.subject = subject
+            // }
+
+        }
+
+        const user1 = new User('Aman', 'Mishra', 32)
+        const employee1 = new employee('Sapna', 'Rani', 20, 'Dancer')
+        const employee2 = new employee()
+        const student1 = new student('Vikram', 'Mishra', 32, null, 'physics')
+
+    </script>
+
+</body>
+
+</html>

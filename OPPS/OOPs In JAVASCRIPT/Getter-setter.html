@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Getter-Setters</title>
+</head>
+
+<body>
+    <script>
+        // -----------Getter-Setter-----------------------
+        //🤔 Using Getter-setters with Objects:----------
+
+        // let user1 = {
+        //     firtName: 'Robin',
+        //     lastName: 'Singh',
+        //     fullName: function () {
+        //         return `${this.firtName} ${this.lastName}`
+        //     }
+        // }
+
+        // user1.fullName = 'sapna rani' //this creates seperate property rather than chainging firtName &  lastName.
+        // 🔥If we wana change object keys like this way ,then we have to use getter-setters.
+
+        // let user1 = {
+        //     firtName: 'Robin',
+        //     lastName: 'Singh',
+        //     get fullName() {
+        //         // console.log('GETTING......');
+        //         return `${this.firtName} ${this.lastName}`
+        //     },
+        //     set fullName(fullname) {
+        //         // console.log(fullname.split(' '));
+        //         [this.firtName, this.lastName] = fullname.split(' ')
+        //     }
+
+        // }
+        // user1.fullName //'Robin Singh'
+        // user1.fullName='sapna rani'//
+
+        // ----------------------------Classes-----------
+
+        // class createUser {
+        //     #age //private
+        //     #hi = 'Hello world'//public
+
+        //     // get age() {
+        //     //     console.log(this.#age)
+        //     // }
+
+        //     // set age(num) {
+        //     //     this.#age = num
+        //     // }
+
+        //     constructor(firstName, lastName, age) {
+        //         this.firstName = firstName
+        //         this.lastName = lastName
+        //         this.#age = age
+        //     }
+
+
+        //     getYear = function () {
+        //         console.log(this.firstName + ' born in ' + (new Date().getFullYear() - this.#age))
+        //     }
+
+        //     fullName = function () {
+        //         console.log(`${this.firstName} + ${this.lastName}`)
+        //     }
+
+        // }
+
+        // let user1 = new createUser('robin', 'singh', 21)
+        // let user2 = new createUser('Sapan', 'Rani', 27)
+
+
+        class product {
+            #rating='robn'
+            // display() {
+            //     console.log(`your ratingis ${this.#rating}`)
+            // }
+            get ratingsgetter() {
+                console.log(this.#rating)
+            }
+            set ratingsetter(x) {
+                this.#rating = x
+            }
+        }
+
+        let nr = new product()
+
+        // nr.ratingsetter = 10
+        // nr.display()
+        // console.log(nr.rating)
+        // nr.ratingsgetter
+
+    </script>
+</body>
+
+</html>

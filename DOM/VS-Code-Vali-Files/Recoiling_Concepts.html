@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+     .container {
+            color: rgb(255, 0, 123);
+        }
+
+        /* Target all <a> elements with a target attribute */
+a[target] {
+    color: red; /* Change text color to red */
+    text-decoration: underline; /* Add underline to the text */
+    font-weight: bold; /* Make the text bold */
+}
+
+/* Additional styling for a[target="_blank"] */
+a[target="_blank"] {
+    color: green; /* Change text color to green */
+    background-color: lightyellow; /* Add a light yellow background */
+}
+
+    
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <p class="text">First paragraph</p>
+        <p class="text">Second paragraph</p>
+        <p class="text">Third paragraph</p>
+        <label for="toggle">Toggle</label>
+        <input type="checkbox" id="toggle">
+
+        <a href="https://example.com" target="_blank">External Link</a>
+        <a href="#section1">Internal Link</a>
+        <a href="https://example.com" target="_self">Self Target Link</a>
+    </div>
+
+
+
+</body>
+
+</html>

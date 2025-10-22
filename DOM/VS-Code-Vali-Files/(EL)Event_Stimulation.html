@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Simulation in JavaScript</title>
+    <style>
+        .container {
+            height: 150px;
+            width: 150px;
+            border-radius: 10px;
+            background-color: rgb(0, 136, 254);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 50px;
+
+        }
+
+        .newboxes {
+            height: 150px;
+            width: 150px;
+            border-radius: 10px;
+            background-color: rgb(255, 102, 0);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 13px;
+            flex-grow: 55px;
+            /* margin: auto; */
+
+        }
+
+        .main {
+            flex-grow: 1px;
+            gap: 10px;
+            border-radius: 10px;
+            background-color: rgb(232, 232, 232);
+            display: flex;
+            justify-content: stretch;
+            font-size: 13px;
+            flex-wrap: wrap;
+        }
+    </style>
+</head>
+
+<body>
+    <input type="text" name="name">
+    <div class="main">
+        <div class="container">+</div>
+    </div>
+
+
+    <script>
+        let conatiner = document.querySelector('.container')
+        let main = document.querySelector('.main')
+        let input = document.querySelector('input')
+
+        conatiner.addEventListener('click', cardgenerater)
+        let i = 0
+        function cardgenerater() {
+            let newcard = document.createElement('div')
+            newcard.className = 'newboxes'
+            i++
+            newcard.innerText = i
+            main.appendChild(newcard)
+        }
+
+        // -🔥-click() event simulator--
+        //1️⃣Way to stimulate click event
+        // for (let i = 0; i < 100; i++) {
+        //     conatiner.click()
+        // }
+
+        //2️⃣Way to stimulate click event
+        // let c = 0
+        // setInterval(() => {
+        //     if (c < 100) {
+        //         c++
+        //         conatiner.click()
+        //     }
+        // }, 10)
+
+        //-🔥-focus() event simulation--
+        // setTimeout(()=>{
+            // input.focus()
+        // },2000)
+            
+        // setTimeout(()=>{
+            //input.blur()
+        // },4000)
+
+        // similarly we have
+        //-🔥-submit() event simulation--
+        //-🔥-reset() event simulation--
+                
+    
+    
+        
+
+
+
+
+
+    </script>
+
+
+</body>
+
+</html>

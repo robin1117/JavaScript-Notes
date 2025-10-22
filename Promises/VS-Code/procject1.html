@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>setinterval</title>
+</head>
+
+<body>
+    <h1>This is our project on setinterval</h1>
+    <button id="start">START</button>
+    <button id="stop">STOP</button>
+
+    <script>
+        let isrunning = false
+        let interval;
+        document.querySelector('#start').addEventListener('click', () => {
+            // console.log('start')
+            // checking condition because, so that we are ensuring is interval already running or not, So that we are avoiding multiple Setinterval.  
+            if (!isrunning) {        
+                interval = setInterval((third) => {
+                    console.log(third, Date.now())
+                }, 1000, 'Today is ')
+                isrunning = true
+            }
+        });
+
+        document.querySelector('#stop').addEventListener('click', () => {
+            // console.log('stop')
+            clearInterval(interval);
+            isrunning = false
+        });
+    </script>
+
+</body>
+
+</html>

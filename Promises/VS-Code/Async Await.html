@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Async Await Explained</title>
+    <style>
+        body {
+            background-color: brown;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Async Await Explained</h1>
+    <script>
+
+        //The async function declaration creates a binding of a new async function to a given name. The await keyword is permitted within the function body, enabling asynchronous, promise-based behavior to be written in a cleaner style and avoiding the need to explicitly configure promise chains.
+
+
+        //we can not use await alone,await is only valid in async functions
+        // let res = await fetch('https://dummyjson.com/users')
+        // console.log(res)
+        //ERROR
+
+        // ----------------------How 'async' work ?----------------------
+        // we already knows that an empty function return undefine ,When you declare a function with the 'async' keyword, the function implicitly returns a 'Promise'.
+        // This Promise will 'resolve'by default with the value that the function returns, or 'reject' with any error that is thrown inside the function.
+
+        function makerequest1() {
+            //No return statement
+        }
+        // console.log(makerequest())// undefined
+
+
+        async function asyncFunction() {
+            //whatever we returns from 'asyncFunction' it is transferred to promise results
+
+            // return 'hi i am come from asyncFunction'
+            throw ('hi') //rejecting promise !
+            console.log('hello')
+        }
+        // console.log(asyncFunction().catch(()=>"lund")); // Output: Promise
+
+
+        //--------------'await' keyword inside asyncFunction()---------------
+
+        async function makerequest2() {
+            let url = 'https://dummyjson.com/users'
+
+            // this is the way we can use promises with fetch !
+            // let responsepromise = fetch(url)
+            // // console.log(responsepromise)
+            // responsepromise.then((res) => {
+
+            //     return res.json()
+
+            // }).then((Data) => { console.log(Data) })
+            // return "lela"
+            //Another simmple way to do same thing by using 'await' !
+            //We know fecth return promise and promise along with 'await' returns 'promise-result'
+            //Another feature of 'await' it waits untill the 'promise-result' will not camed , during this time full function waits , browser provides new thread for his waiting , so that JS main thread didn`t block 
+            //When the exectution reaches at 'await fetch(url)' 'makerequest2()' disappeares from  call stack , its waits bheind the seen in Browser, without blocking JS main thread and its come again in call-stack with preprocessed data & continue our exection from there where it leave 
+            //so the bellow 'console.log(responsepromise)' executes only when data comes
+            //**'await' make our code seems like synchronous** by the way its not actually synchronous because it didn`t block js main thread
+
+            let responsepromise = await fetch(url)
+            console.log(responsepromise)
+            console.log('responsepromise')
+        }
+        //   makerequest2()
+
+        // //---------------this-is-the-type-of-actual-Synchronious-------------
+        // This code will block JS main thread , this will lead to stuck the the browser we can`t do nothing until the request not completed
+
+        // let xhr = new XMLHttpRequest()
+        // // xhr.responseType = "json"
+        // // console.log(xhr)
+        // xhr.open('GET', 'https://dummyjson.com/users', true)
+        // // xhr.open('GET', 'https://reqres.in/api/users?delay=5', false)
+        // xhr.send()
+        // xhr.onload = () => {
+        //     console.log(JSON.parse(xhr.response))
+        //     // console.log(xhr)
+        // }
+
+
+        // // ----using await indisde the function----------------
+        // //this is the right way to use async-await*
+        async function makerequest3() {
+            let url = 'https://dummyjson.com/users'
+            let responsepromise = await fetch(url)
+            console.log(responsepromise)
+            let data = await responsepromise.json()
+            console.log(data)
+        }
+        // makerequest3()
+
+        // // -------using await outside the function------------
+        // // await is only valid in async functions and the top level bodies of modules
+        // // if you wana use 'await' outside the function, then we need to define (type='module') on our JS script
+
+        // // let url = 'https://dummyjson.com/users'
+        // // let responsepromise = await fetch(url)
+        // // console.log(responsepromise)
+        // // let data = await responsepromise.json()
+        // // console.log(data)
+        // // ERROR---------------------------------
+
+
+        // // -------------------Returning-from-asyncFunction--------------------------
+        async function request() {
+            let responsepromise = await fetch('https://dummyjson.com/users')
+            // let responsepromise = await fetch('https://reqres.in/api/users?delay=1')
+            console.log(responsepromise)
+            // let data = responsepromise.json()
+            // console.log(responsepromise)
+            // return data
+            // throw ('ma chud gayi')
+        }
+
+        (request())
+        // request().then((data) => {
+        //     console.log(data)
+        // }).catch((err) => {
+        //     console.log(err)
+        // })
+
+
+
+        async function bulato() {
+            // console.log('pr1');
+            try {
+                let pr = await new Promise((resolve, reject) => {
+                    // resolve('hello')
+                    reject('helpd');
+                });
+                console.log(pr);
+            }
+            catch (error) {
+                console.error(error);
+            }
+        }
+        // bulato();
+
+        // // ---------------------------------------------------------------------------
+
+        function delay(ms) {
+            return new Promise((resolve,r) => {
+                setTimeout(resolve, ms)
+            });
+        }
+
+        async function performTasks() {
+            console.log('Task 1 started');
+            await delay(1000); // Wait for 1 second
+            console.log('Task 1 completed');
+
+            console.log('Task 2 started');
+            await delay(2000); // Wait for 2 seconds
+            console.log('Task 2 completed');
+
+            console.log('Task 3 started');
+            await delay(3000); // Wait for 3 seconds
+            console.log('Task 3 completed');
+        }
+
+        // performTasks();
+
+
+
+    </script>
+
+</body>
+
+</html>

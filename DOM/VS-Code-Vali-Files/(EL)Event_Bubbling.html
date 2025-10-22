@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=
+    , initial-scale=1.0">
+    <title>Event _Bubbling</title>
+    <style>
+        .green {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: rgb(0, 150, 43);
+            width: 600px;
+            height: 500px;
+        }
+
+        .pink {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: pink;
+            width: 300px;
+            height: 250px;
+        }
+
+        .blue {
+            background-color: rgb(10, 226, 255);
+            width: 150px;
+            height: 140px;
+        }
+    </style>
+</head>
+
+<body style="font-family: cursive;">
+    <div class="green">
+        <div class="pink">
+            <div class="blue"></div>
+        </div>
+    </div>
+    <h1>click it</h1>
+
+    <script>
+        //Event bubbling is a fundamental concept in web development that describes how events propagate up the DOM tree. 
+
+        //Event Bubbling: When an event is triggered on a specific element, that event starts from the target element and then bubbles up through its ancestors in the DOM tree. This means the event is first captured and handled by the innermost element and then propagated to outer elements in sequence.
+
+        //Preventing Event Bubbling
+        // Sometimes, you might want to prevent the event from bubbling up to parent elements. You can do this by calling event.stopPropagation() within the event handler:
+
+        let h1 = document.querySelector('h1')
+        let green = document.querySelector('.green')
+        let pink = document.querySelector('.pink')
+        let blue = document.querySelector('.blue')
+
+        // window.addEventListener("click", (e) => {
+        //     console.log(e)
+        //     h1.innerHTML = `you clicked on '${e.target.className}'`
+        //     console.log('its winodws even fire');
+        // })
+        green.addEventListener("click", (e) => {
+            // console.log(e)
+            h1.innerHTML = `you clicke on '${e.target.className}'`
+            console.log('its green even fire');
+            // e.stopPropagation()
+        })
+        pink.addEventListener("click", (e) => {
+            // console.log(e)
+            // h1.innerHTML = `you clicke on '${e.target.className}'`
+            console.log('its pink even fire');
+            e.stopPropagation()
+        })
+        // blue.addEventListener("click", (e) => {
+        //     // console.log(e)
+        //     h1.innerHTML = `you clicke on '${e.target.className}'`
+        //     console.log('its blue even fire');
+        //     // e.stopPropagation()
+        // })
+
+        // by setting third arguments, we can also revers the event propagation by using (useCapture:true)addEventListener() 
+        // capturing:outers --> inner
+        //bubbling :inner -->outer
+
+
+
+    </script>
+
+
+</body>
+
+</html>

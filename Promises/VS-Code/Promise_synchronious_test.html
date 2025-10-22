@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>synchriounus test</title>
+</head>
+
+<body>
+
+
+    <script>
+        ////In JavaScript, the event loop prioritizes different types of callbacks. Promises use the microtask queue, which has a higher priority than the macrotask queue used by setTimeout, setInterval, and other such functions. This means that Promise callbacks will execute before callbacks in the macrotask queue, even if they were added later.
+
+        console.log('start')
+
+
+        let promise = new Promise((res, rej) => {
+            res('resolve-done')
+        })
+
+
+        setTimeout(() => {
+            console.log('Call-Back-Queue')
+        }, 0)
+
+        promise.then((data) => {
+            console.log("Higher-priority-queue " + data)
+        })
+
+
+        console.log('end')
+
+
+
+
+
+
+
+    </script>
+</body>
+
+</html>

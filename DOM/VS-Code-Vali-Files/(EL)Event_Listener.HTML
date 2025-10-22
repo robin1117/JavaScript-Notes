@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Event Listener Explained in Depth</title>
+    <style>
+      .container {
+        height: 150px;
+        width: 150px;
+        border-radius: 10px;
+        background-color: rgb(0, 136, 254);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 50px;
+      }
+
+      .newboxes {
+        height: 150px;
+        width: 150px;
+        border-radius: 10px;
+        background-color: rgb(255, 102, 0);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 13px;
+        flex-grow: 55px;
+        /* margin: auto; */
+      }
+
+      .main {
+        flex-grow: 1px;
+        gap: 10px;
+        border-radius: 10px;
+        background-color: rgb(232, 232, 232);
+        display: flex;
+        justify-content: stretch;
+        font-size: 13px;
+        flex-wrap: wrap;
+      }
+    </style>
+  </head>
+
+  <body style="font-family: cursive">
+    <h1 onclick="console.log('hi this is me onclick')">Adding even Listener</h1>
+    <h2 ondblclick="caller">Adding even Listener 2</h2>
+    <h2>hi this is 2nd-way of Listner</h2>
+    <h3>hi this is 3nd-way of addeventlister</h3>
+    <button class="removefunctionality">remover</button>
+    <div class="main">
+      <div class="container">+</div>
+    </div>
+
+    <script>
+      //1️⃣WAY----------------------onclick-----------------------
+      //🔴this is the basic form of event listener ,we can use this directly in HTML as shown above in <h1>
+
+      //🔴The onclick attribute is defined in the HTML specifications and is part of the standard set of event attributes that can be used with HTML elements. These attributes allow HTML elements to respond to various events such as clicks, mouse movements, key presses, and more.
+      //🔥onclick - Fires on a mouse click on the element.
+      //🔥onmouseover - Fires when the mouse pointer moves over the element.
+      //🔥onmouseout - Fires when the mouse pointer moves out of the element.
+      //🔥onkeydown - Fires when a key is pressed down.
+      //🔥onkeyup - Fires when a key is released.
+
+      //⭐Using onclick is fine for small projects or quick tasks, but for larger, more complex applications, it's better to follow best practices to ensure maintainability and scalability.
+      // ❌Scalability: For larger projects, inline event handlers can become cumbersome and difficult to manage.
+      // ❌Separation of Concerns-Mixing HTML and JavaScript can lead to messy code
+      // ❌Inline handlers are not reusable. you have to duplicate code.
+      // ❌with these we can`t apply complex functionality like-(if We Want do somthing for once time only with single click)
+
+      function caller() {
+          console.log('this is onclick 2')
+      }
+
+      //⭐onclick-behiend-the-Seen⭐ onlclick every time creates there our own function (ƒ ondblclick(event)) when we use this as inline JS
+      // This function contains whatever we assign to onlick , in inline JS
+
+
+      //2️⃣WAY-------------use-onlclick-in-Script-file-------------------------------
+
+      let h2 = document.querySelectorAll('h2')[1]
+      function caller2() {
+          console.log('onclick using in JS file')
+      }
+      // h2.onclick = caller2
+      h2.onclick = caller2
+
+      // ⭐onclick-behiend-the-Seen⭐ when we use onlclick inside JS file rather that in html  ,then onlclick didn`t make any function like as before, but it directly reference to whatever we assign to onlick
+
+      //3️⃣WAY-------------addEventListener--------------------------------
+      // using addEventListener() is considered a good practice in modern web development for several reasons.
+      // Separation of Concerns: Keeps your HTML and JavaScript code separate,
+      // Multiple Event Handlers: Allows you to attach multiple event handlers to a single element for the same event without overwriting existing handlers.
+      // Cleaner Syntax: Makes your HTML cleaner by keeping event handling logic in your JavaScript files.
+
+      // let h3 = document.body.querySelectorAll('h3')[0]
+
+      // function caller3(){
+      //     console.log('this is the efficiant way of setting listner')
+      // }
+
+      // h3.addEventListener('click',caller3)
+      // h3.addEventListener('click',()=>{
+      //     console.log('we can also put arrow function')
+      // })
+
+      // ---------------Adding-card-by-button--------------------
+      // CREATING EXAPMLE
+      // let conatiner = document.body.querySelector('.container')
+      // let main = document.body.querySelector('.main')
+      // conatiner.addEventListener('click', cardgenerater)
+      // let i = 0
+      // function cardgenerater() {
+      //     let newcard = document.createElement('div')
+      //     newcard.className = 'newboxes'
+      //     i++
+      //     newcard.innerText = i
+      //     main.appendChild(newcard)
+      // }
+
+      //CLONING ELEMENT
+      let clonefrom = document.body.querySelector('.container')
+      let main = document.body.querySelector('.main')
+      clonefrom.addEventListener('click', cardcloner)
+      let i = 0
+
+      function cardcloner() {
+          let generatedcard = clonefrom.cloneNode(true)
+          i++
+          generatedcard.className = 'newboxes'
+          generatedcard.innerHTML = i
+          main.append(generatedcard)
+         generatedcard.addEventListener("click",(e)=>{console.log(e.target.matches())})
+      }
+
+
+      // ---------------------removing-event-Listner-----------
+      //🔥Another advantage of addEventListener() is the ability to remove event listeners if needed using removeEventListener():
+      let btn = document.body.querySelector('.removefunctionality')
+      function alerter() { alert('still working try again not deleted ,to delete uncomment bellow code') }
+      btn.addEventListener('click', alerter)
+      btn.removeEventListener('click',alerter) //this code deleted the event listner
+
+      // -------------------Only-Once-Time-Execution-----------
+
+      //🔥you can use the 'once' option with addEventListener to ensure that the listener function is only executed 'once' and then automatically removed.
+      // element.addEventListener('eventName', callbackFunction, { once: true });
+
+      //the third argument { once: true } makes the addEventListener() that executes callback one time only
+    </script>
+  </body>
+</html>

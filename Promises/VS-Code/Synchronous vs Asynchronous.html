@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AJAX + XMLHttpRequest (XHR)</title>
+    <style>
+        body {
+            background-color: rgb(100, 100, 252);
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            color: white;
+
+        }
+
+        p {
+            font-size: large;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>AJAX</h2>
+    <P>
+        Ajax Asynchronous JavaScript and XML (Ajax, or AJAX) is a web development technique in which a web app fetches
+        content from the server by making asynchronous HTTP requests, and uses the new content to update the relevant
+        parts of the page without requiring a full page load. This can make the page more responsive, because only the
+        parts that need to be updated are requested.
+        <br>
+
+        <br>
+        Ajax can be used to create single-page apps, in which the entire web app consists of a single document, which
+        uses Ajax to update its content as needed.
+        <br>
+
+        <br>
+        Initially Ajax was implemented using the 'XMLHttpRequest' interface, but the 'fetch()' API is more suitable for
+        modern web applications: it is more powerful, more flexible, and integrates better with fundamental web app
+        technologies such as service workers. Modern web frameworks also provide abstractions for Ajax.
+        <br>
+
+        <br>
+        This technique is so common in modern web development that the specific term "Ajax" is rarely used.
+
+
+    </P>
+
+    <h2>XMLHttpRequest</h2>
+
+    <p>
+        XMLHttpRequest (XHR) objects are used to interact with servers. You can retrieve data from a URL without having
+        to do a full page refresh. This enables a Web page to update just part of a page without disrupting what the
+        user is doing.
+    </p>
+
+
+    <script>
+        // SYNCHRONOUSLY CODE
+        //In JavaScript, code is executed synchronously by default. Java script is Synchronous  & single threaded language means is can did a single task only at a time or we can say it executes code line by line
+        // SYNCHRONOUSLY(blocking Pice of code)---
+        // promt()
+        // alert()
+        // for-loop
+        // if-else
+        //Date.now()
+
+        // ASYNCHRONOUS CODE
+        //Asynchronous code, on the other hand, allows multiple operations to be executed at the same time. This can be useful for tasks that take a long time to complete, such as fetching data from a server or performing a complex calculation.
+        //Asynchronous operations do not block the execution of subsequent code. Instead, they run in the background and are handled via callback functions, promises, or async/await syntax.
+        // ASYNCHRONOUS(non-blocking Pice of code)
+        // setInterval()
+        // setTimeout()
+        // fetch() 
+
+
+        //The Date.now() static method returns the number of milliseconds elapsed since midnight at the beginning of January 1, 1970, UTC.
+
+        let star = Date.now()
+        let ct = star
+
+        //this code will block main thread for 3sec 
+        // while ((star + 3000) > ct) {
+        //     ct = Date.now()
+        // }
+
+        // ----------------------------------------------
+        //this is asynchronous call back code by default execute by browser bhiend the seen without blocking js main thread
+
+        //but the catch here is we can make this call back as synchronous,by mentioning 'false' in third argument of 'open()'
+        //Synchronous requests from a document must not set a response type.
+
+        //but this is not recommanded this will block our js main thread, which is very dangerous, this leads our browser tab stuck & we can`t do anything until call-back is completed (detrimental effect to user)
+
+        // let xhr = new XMLHttpRequest()
+        // xhr.open('GET', 'https://dog.ceo/api/breeds/image/random')
+        // xhr.send()
+        // xhr.responseType="json"
+        // xhr.onload = () => {
+        //     console.log(xhr)
+        // }
+
+        // ------------------------------------------------
+        //  testing with slow API ?
+        //  how synchronious call-back block main thread ?
+        let xhr = new XMLHttpRequest()
+        xhr.responseType = "json"
+        console.log(xhr)
+
+        xhr.onload = () => {
+            // console.log(JSON.parse(xhr.response))
+            // console.log((xhr.response))
+
+        }
+
+        xhr.open('GET', 'https://httpbin.org/delay/5',false)
+        xhr.send()
+    </script>
+
+</body>
+
+</html>

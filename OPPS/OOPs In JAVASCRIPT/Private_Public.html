@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Static Properties And Methods on Classes</title>
+</head>
+
+<body>
+    <script>
+        // After making datamember private, only class methods can access it 
+        // directly  we cannot access throug object
+        // we can also make methods private ,but this is not usefull
+
+        class createUser {
+            #age //private
+            hi = 'Hello world'//public
+
+            constructor(firstName, lastName, age) {
+                this.firstName = firstName
+                this.lastName = lastName
+                this.#age = age
+            }
+
+            getYear = function () {
+                console.log(this.firstName + ' born in ' + (new Date().getFullYear() - this.#age))
+            }
+            
+            fullName = function () {
+                console.log(`${this.firstName} + ${this.lastName}`)
+            }
+            #aper() {
+                console.log(this)
+            }
+        }
+
+        let user1 = new createUser('robin', 'singh', 21)
+        let user2 = new createUser('Sapan', 'Rani', 27)
+
+        // console.log(user1.age); //undefine 
+        // console.log(createUser.age); //undefine
+        // user1.getYear() //robin born in 2003
+        // user1.getYear() //robin born in 2003
+
+
+
+
+        // ---------------------------------------------
+        // can we make any property private inside the simple object ? NO
+        // 🔥We can make truely private properties only with classes
+
+        let obj ={
+            ['#num']:45
+        }
+        console.log(obj['#num']); //45
+
+        
+
+
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local _Storage </title>
+</head>
+
+<body style="font-family: cursive;">
+
+    <h1>Local storage</h1>
+    <input class="name" type="text">
+    <input class="age" type="number">
+    <h2>my age is</h2>
+
+
+    <script>
+        //🔥 Local storage in JavaScript is a feature that allows you to store data in the user's web browser. It provides a way to store key-value pairs in a web browser with no expiration time. This means the data will persist even after the browser is closed and reopened. Local storage is part of the Web Storage API, which also includes session storage. The difference between the two is that session storage is limited to the duration of the page session.
+
+        //🔥 By deafault browser prvides us a localstorage object
+        // Window.localStorage
+        //🔥 Every website have its Separate local storage 
+
+        //🔥-----------different-operation-on-Localstorage----------🔥
+        //✡️Set a value in local storage
+        // localStorage.setItem('key', 'value');
+
+        // //✡️Get a value from local storage
+        // let value = localStorage.getItem('key');
+        // console.log(value); // Outputs: 'value'
+
+        // //✡️Remove a specific item
+        // localStorage.removeItem('key');
+
+        // //✡️Clear all items in local storage
+        // localStorage.clear();
+
+
+        let h1 = document.querySelector('h1')
+        let h2 = document.querySelector('h2')
+        let name = document.querySelector('input')
+        let age = document.querySelector('.age')
+
+        // ✅Two syntax we have to access local storage anyone we can use
+        // h1.innerHTML = localStorage.getItem('Name')
+
+        // h1.innerHTML = localStorage.Name //setting h1 though localStorage
+        // name.addEventListener('input', (e) => {
+        //     //✅Two syntax we have for updating the localstorage
+        //     // localStorage.setItem('Name', e.target.value) 
+        //     localStorage.Name = e.target.value // Updating localStorage
+        //     h1.innerHTML = localStorage.Name
+        // })
+
+
+        // h2.innerHTML = localStorage.age//setting h1 though localStorage
+        // age.addEventListener('input', (e) => {
+        //     localStorage.setItem('age', e.target.value)
+        //     h2.innerHTML = localStorage.age
+        // })
+
+
+        // ----------------Minor-Different--------------
+        //🔥if we try to access property which is not define in storage then--
+        // localStorage.age = undefine
+        // localStorage.getItem('age') = null
+        // ---------------------------------------------
+
+        // ✅IF WE HAVE OBJECT we can Convert into String and vice versa !
+        let obj = {
+            Name: '',
+            age: ''
+        }
+  
+
+        //🔥 Object -----> String
+        // JSON.stringify(obj) //'{"robin":"robin","age":26}'
+
+        //🔥String ------>Object
+        // JSON.parse('{"robin":"robin","age":26}') //{robin: 'robin', age: 26}
+
+        //Storing in LocalStorage
+
+        name.addEventListener('input', (e) => {
+            obj.Name = e.target.value
+            localStorage.Data = JSON.stringify(obj)
+            // h1.innerHTML = e.target.value
+        })
+        // age.addEventListener('input', (e) => {
+        //     obj.age = e.target.value
+        //     localStorage.Data = JSON.stringify(obj)
+        //     // h2.innerHTML = e.target.value
+        // })
+
+
+        // let data = JSON.parse(localStorage.getItem('Data')) || {} //accessing data
+        let data = localStorage.getItem('Data')
+        console.log(data.name);
+        if (data.Name) {
+            h1.innerHTML = data.Name
+        }
+        if (data.age) {
+            h2.innerHTML = data.age
+        }
+
+    </script>
+</body>
+
+</html>

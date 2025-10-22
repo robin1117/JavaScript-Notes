@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>random image </title>
+</head>
+
+<body>
+    <h2>Our cute dog is here</h2>
+    <button onclick="findfog()">Finde A dog</button>
+    <p>
+        <img src="" alt="nop">
+    </p>
+
+
+    <script>
+
+        let tag = document.getElementsByTagName('img')[0]
+        console.log(tag)
+
+        function findfog() {
+            fetch('https://dog.ceo/api/breeds/image/random') //rest api
+                .then(response => response.json())
+                .then((a) => {
+                    console.log(a)
+                    tag.src = a.message
+                })
+        }
+
+    </script>
+</body>
+
+</html>

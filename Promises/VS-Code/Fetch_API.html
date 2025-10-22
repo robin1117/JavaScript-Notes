@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fetch API | Better than XHR</title>
+    <style>
+        body {
+            background-color: blueviolet;
+        }
+    </style>
+</head>
+
+<body>
+
+    <script>
+        //The Fetch API provides an interface for fetching resources (including across the network). It is a more powerful and flexible replacement for XMLHttpRequest.     
+        //it is not an object itself but rather a function that is part of the global window object in browsers or available globally in environments that support the Fetch API (such as Node.js with appropriate polyfills or versions).
+
+        //syntax fetch(resource, options)
+        // resource: Url
+        //options: An object containing any custom settings you want to apply to the request.
+
+        let a = fetch('https://dummyjson.com/user', { method: 'GET' })
+            // .then((response) => {
+            //     return response.json()
+            // }).then((data) => {
+            //     // console.log(data)
+            //     return fetch(`https://dummyjson.com/post/user/${data.users[1].id}`)
+            //     // --------------------------------------------------------------------------
+            // }).then((response) => {
+            //     // console.log(response.json())
+            //     return response.json()
+            // }).then((data) => {
+            //     // console.log(data.posts[1].id)
+            //     return fetch(`https://dummyjson.com/comments/post/${data.posts[1].id}`)
+            //     //-------------------------------------------------------------------------------          
+            // }).then((response) => {
+            //     // console.log(response.json())
+            //     return response.json()
+            // }).then((data) => {
+            //     // console.log(data.comments)
+            // }).catch((err) => {
+            //     console.log('Maa chud gayi 1: ' + err)
+            // })
+
+        // ------------------------POST-Method-By-fetch-----------------------------------------
+
+        // fetch('https://dummyjson.com/products/add', {
+
+        //     method: 'POST', //method by default GET
+        //     headers: { 'Content-Type': 'application/json' },
+        //     body: JSON.stringify({
+        //         title: 'BMW Pencil',
+        //         /* other product data */
+        //     })
+        // })
+        //     .then(res => res.json())
+        //     .then(console.log)// //(A)=>{console.log(A)}***
+        //     .catch((err) => {
+        //         console.log('Maa chud gayi 2: ' + err)
+        //     })
+
+
+    </script>
+
+</body>
+
+</html>
